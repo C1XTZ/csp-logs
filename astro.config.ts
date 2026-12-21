@@ -48,6 +48,10 @@ export default defineConfig({
   base: '/csp-logs',
   integrations: [
     starlight({
+      head: [
+        { tag: 'link', attrs: { rel: 'describedby', href: '/csp-logs/llms.txt' } },
+        { tag: 'link', attrs: { rel: 'llm-context', href: '/csp-logs/llms.txt', type: 'text/markdown' } },
+      ],
       defaultLocale: 'en',
       title: 'Custom Shaders Patch Changelog Archive',
       customCss: ['./src/styles/custom.css'],

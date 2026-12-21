@@ -22,7 +22,11 @@ const entry = await getEntry('docs', slug);
 if (!entry) return new Response(null, { status: 404, statusText: 'Not found' });
 
 const { Content, headings } = await render(entry);
-const frontmatter = entry.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const frontmatter = {
+    ...entry.data,
+    head: [{ tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', href: `${base}/${slug}.md` } }],
+};
 ---
 
 <StarlightPage frontmatter={frontmatter as any} headings={headings}>
