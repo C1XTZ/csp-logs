@@ -1,12 +1,20 @@
 {
-  "hash": "664f38fa5312ffb031b4536e0ea7e0fc",
+  "hash": "27e7a7f631376e91693d01d6a39dbfcb",
   "counts": {
-    "total": 279,
-    "previews": 205,
+    "total": 280,
+    "previews": 206,
     "releases": 74
   },
   "groups": [
     [
+      {
+        "versionName": "0.3.2-preview67",
+        "versionId": "4372",
+        "published": "2026-12-20",
+        "link": "/csp-logs/0-3-2p67",
+        "isPreview": true,
+        "yearMarker": null
+      },
       {
         "versionName": "0.3.2-preview2",
         "versionId": "4305",
