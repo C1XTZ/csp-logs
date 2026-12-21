@@ -1,9 +1,9 @@
-import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
+import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
 
 const isChangelog = (path: string) => /^\d+-\d+-\d+(?:p\d+)?$/.test(path.split('/').filter(Boolean).pop() ?? '');
 
 export const onRequest = defineRouteMiddleware((context) => {
-  const { pagination } = context.locals.starlightRoute;
+  const { pagination } = (context.locals as { starlightRoute: StarlightRouteData }).starlightRoute;
 
   // Overview pages (home, latest/*, versions): no pagination at all.
   if (!isChangelog(context.url.pathname)) {
